@@ -3,6 +3,7 @@ import { PagePlaceholder } from '@/components/PagePlaceholder';
 import { ROUTES } from './routes';
 import App from '@/App';
 import { ExplorePage } from '@/pages/ExplorePage/ExplorePage';
+import { LoginPage } from '@/pages/LoginPage/LoginPage';
 
 export const router = createBrowserRouter([
   {
@@ -22,9 +23,10 @@ export const router = createBrowserRouter([
       { element: <PagePlaceholder />, path: '*' },
     ],
   },
+  { element: <LoginPage />, path: ROUTES.LOGIN },
   {
-    path: ROUTES.LOGIN,
     element: <PagePlaceholder />,
+    path: ROUTES.LOGIN,
   },
   { element: <PagePlaceholder />, path: '*' },
 ]);
