@@ -1,22 +1,20 @@
 import { FormTextField } from '@/components/FormTextField/FormTextField';
-import { StyledFormWrapper } from '@/pages/RegisterPage/RegisterForm/styled';
+import { StyledButtonsWrapper, StyledFormWrapper } from '@/pages/RegisterPage/RegisterForm/styled';
 import { Button } from '@mui/material';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { registerSchema } from '@/pages/RegisterPage/RegisterForm/registerSchema';
-
-type LoginFormValue = {
-  email: string;
-  password: string;
-  passwordConfirm: string;
-};
+import { type RegisterFormValue } from '@/pages/RegisterPage/RegisterForm/registerSchema';
+import { NavLink } from 'react-router-dom';
+import { ROUTES } from '@/providers/router-provider/routes';
 
 export const RegisterForm = () => {
-  const { control, handleSubmit } = useForm<LoginFormValue>({
+  const { control, handleSubmit, reset } = useForm<RegisterFormValue>({
     defaultValues: { email: '', password: '' },
     resolver: zodResolver(registerSchema),
+    mode: 'onChange',
   });
-  const onSubmit = (data: LoginFormValue) => console.log(data);
+  const onSubmit = (data: RegisterFormValue) => console.log(data);
 
   return (
     <StyledFormWrapper onSubmit={handleSubmit(onSubmit)}>
@@ -28,9 +26,23 @@ export const RegisterForm = () => {
         control={control}
         label="Confirm Password"
       />
-      <Button type="submit" variant="contained">
-        Login
-      </Button>
+      <p>
+        Have an account? <NavLink to={ROUTES.LOGIN}>Login</NavLink>
+      </p>
+      <StyledButtonsWrapper>
+        <Button type="submit" variant="contained">
+          Register
+        </Button>
+        <Button
+          type="button"
+          variant="outlined"
+          onClick={() => {
+            reset();
+          }}
+        >
+          Reset
+        </Button>
+      </StyledButtonsWrapper>
     </StyledFormWrapper>
   );
 };

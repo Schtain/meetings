@@ -1,7 +1,9 @@
 import { FormTextField } from '@/components/FormTextField/FormTextField';
 import { StyledFormWrapper } from '@/pages/LoginPage/LoginForm/styled';
+import { ROUTES } from '@/providers/router-provider/routes';
 import { Button } from '@mui/material';
 import { useForm } from 'react-hook-form';
+import { NavLink } from 'react-router-dom';
 
 type LoginFormValue = {
   email: string;
@@ -18,7 +20,10 @@ export const LoginForm = () => {
     <StyledFormWrapper onSubmit={handleSubmit(onSubmit)}>
       <FormTextField name="email" control={control} label="Email" />
       <FormTextField name="password" type="password" control={control} label="Password" />
-      <Button type="submit" variant="contained">
+      <p>
+        Don't have an account? <NavLink to={ROUTES.REGISTER}>Register</NavLink>
+      </p>
+      <Button type="submit" variant="contained" sx={{ width: 150 }}>
         Login
       </Button>
     </StyledFormWrapper>

@@ -1,5 +1,6 @@
 import { Controller, type Control, type FieldValues, type Path } from 'react-hook-form';
-import { TextField, type TextFieldProps } from '@mui/material';
+import { type TextFieldProps } from '@mui/material';
+import { StyledTextField } from '@/components/FormTextField/styled';
 
 type FormTextFieldProps<T extends FieldValues> = {
   name: Path<T>;
@@ -16,15 +17,21 @@ export const FormTextField = <T extends FieldValues>({
     <Controller
       name={name}
       control={control}
-      render={({ field, fieldState: { error } }) => (
-        <TextField
-          {...field}
-          {...rest}
-          value={field.value ?? ''}
-          error={!!error}
-          helperText={error ? error.message : helperText}
-        />
-      )}
+      render={({ field, fieldState: { error, invalid, isDirty } }) => {
+        const isValid = isDirty && !invalid;
+
+        return (
+          <StyledTextField
+            {...field}
+            {...rest}
+            value={field.value ?? ''}
+            error={!!error}
+            color={isValid ? 'success' : rest.color}
+            focused={isValid ? true : undefined}
+            helperText={error ? error.message : helperText}
+          />
+        );
+      }}
     />
   );
 };

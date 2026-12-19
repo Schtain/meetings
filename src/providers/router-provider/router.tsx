@@ -4,6 +4,7 @@ import { ROUTES } from './routes';
 import App from '@/App';
 import { ExplorePage } from '@/pages/ExplorePage/ExplorePage';
 import { LoginPage } from '@/pages/LoginPage/LoginPage';
+import { RegisterPage } from '@/pages/RegisterPage/RegisterPage';
 
 export const router = createBrowserRouter([
   {
@@ -24,6 +25,7 @@ export const router = createBrowserRouter([
     ],
   },
   { element: <LoginPage />, path: ROUTES.LOGIN },
+  { element: <RegisterPage />, path: ROUTES.REGISTER },
   {
     element: <PagePlaceholder />,
     path: ROUTES.LOGIN,

@@ -8,5 +8,7 @@ export const registerSchema = z
   })
   .refine((data) => data.passwordConfirm === data.password, {
     message: "Passwords don't match",
-    path: ['confirmPassword'],
+    path: ['passwordConfirm'],
   });
+
+export type RegisterFormValue = z.infer<typeof registerSchema>;
