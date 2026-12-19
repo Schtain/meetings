@@ -2,6 +2,8 @@ import { FormTextField } from '@/components/FormTextField/FormTextField';
 import { StyledFormWrapper } from '@/pages/RegisterPage/RegisterForm/styled';
 import { Button } from '@mui/material';
 import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { registerSchema } from '@/pages/RegisterPage/RegisterForm/registerSchema';
 
 type LoginFormValue = {
   email: string;
@@ -9,9 +11,10 @@ type LoginFormValue = {
   passwordConfirm: string;
 };
 
-export const LoginForm = () => {
+export const RegisterForm = () => {
   const { control, handleSubmit } = useForm<LoginFormValue>({
     defaultValues: { email: '', password: '' },
+    resolver: zodResolver(registerSchema),
   });
   const onSubmit = (data: LoginFormValue) => console.log(data);
 
