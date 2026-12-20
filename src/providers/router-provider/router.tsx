@@ -5,6 +5,7 @@ import App from '@/App';
 import { ExplorePage } from '@/pages/ExplorePage/ExplorePage';
 import { LoginPage } from '@/pages/LoginPage/LoginPage';
 import { RegisterPage } from '@/pages/RegisterPage/RegisterPage';
+import { ProtectedRoute } from '@/providers/router-provider/protectedRoute';
 
 export const router = createBrowserRouter([
   {
@@ -13,22 +14,21 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <Navigate to={ROUTES.EXPLORE} replace /> },
       { element: <ExplorePage />, path: ROUTES.EXPLORE },
-      { element: <PagePlaceholder />, path: ROUTES.MY_ACTIVITIES },
-      { element: <PagePlaceholder />, path: ROUTES.CREATE_ACTIVITY },
-      { element: <PagePlaceholder />, path: ROUTES.NOTIFICATIONS },
 
       {
-        element: <PagePlaceholder />,
-        path: ROUTES.PROFILE,
+        element: <ProtectedRoute />,
+        children: [
+          { element: <PagePlaceholder />, path: ROUTES.MY_ACTIVITIES },
+          { element: <PagePlaceholder />, path: ROUTES.CREATE_ACTIVITY },
+          { element: <PagePlaceholder />, path: ROUTES.NOTIFICATIONS },
+          { element: <PagePlaceholder />, path: ROUTES.PROFILE },
+        ],
       },
+
       { element: <PagePlaceholder />, path: '*' },
     ],
   },
   { element: <LoginPage />, path: ROUTES.LOGIN },
   { element: <RegisterPage />, path: ROUTES.REGISTER },
-  {
-    element: <PagePlaceholder />,
-    path: ROUTES.LOGIN,
-  },
   { element: <PagePlaceholder />, path: '*' },
 ]);
