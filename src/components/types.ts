@@ -4,4 +4,5 @@ export interface NavItem {
   icon: React.JSX.Element;
   title: string;
   path: AppRoute;
+  protected?: boolean;
 }

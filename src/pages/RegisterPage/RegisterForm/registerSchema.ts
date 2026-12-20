@@ -3,7 +3,7 @@ import { z } from 'zod';
 export const registerSchema = z
   .object({
     email: z.email('Please use a valid email'),
-    password: z.string().min(5, 'At least 5 characters required'),
+    password: z.string().min(6, 'At least 6 characters required'),
     passwordConfirm: z.string(),
   })
   .refine((data) => data.passwordConfirm === data.password, {
