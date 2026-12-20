@@ -1,4 +1,5 @@
-export type ActivityTag = 'sport' | 'music' | 'hobby' | 'work' | 'food' | 'other';
+export const ACTIVITY_TAGS = ['sport', 'music', 'hobby', 'work', 'food', 'other'] as const;
+export type ActivityTag = (typeof ACTIVITY_TAGS)[number];
 
 export interface Activity {
   id: string;
