@@ -7,12 +7,15 @@ import CssBaseline from '@mui/material/CssBaseline';
 import 'leaflet/dist/leaflet.css';
 import { RouterProvider } from 'react-router-dom';
 import { router } from './providers/router-provider/router';
+import { AuthProvider } from '@/providers/authProvider';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <RouterProvider router={router} />
+      <AuthProvider>
+        <RouterProvider router={router} />
+      </AuthProvider>
     </ThemeProvider>
   </StrictMode>,
 );
