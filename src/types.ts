@@ -15,6 +15,10 @@ export interface Activity {
   tag: ActivityTag;
 }
 
+export const QURERY_KEYS = {
+  ACTIVITIES: 'activities',
+} as const;
+
 export type CreateActivityDto = Omit<Activity, 'id' | 'organizer' | 'participants'>;
 
 export const SUPABASE_TABLES = {
