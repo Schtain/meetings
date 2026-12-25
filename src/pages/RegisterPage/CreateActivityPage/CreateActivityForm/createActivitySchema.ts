@@ -3,8 +3,8 @@ import { z } from 'zod';
 
 export const createActivitySchema = z
   .object({
-    title: z.string().min(1, 'Введите название'),
-    description: z.string().min(1, 'Введите описание'),
+    title: z.string().min(1, 'Enter title'),
+    description: z.string().min(1, 'Enter description'),
     capacity: z.string().refine((val) => val === '' || (/^\d+$/.test(val) && Number(val) > 0), {
       message: 'Choose number > 0',
     }),
@@ -24,7 +24,7 @@ export const createActivitySchema = z
       return data.start_time < data.end_time;
     },
     {
-      message: 'Время окончания должно быть позже начала',
+      message: 'End time should be later than start',
       path: ['end_time'],
     },
   );

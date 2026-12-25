@@ -11,6 +11,7 @@ export const FormTextField = <T extends FieldValues>({
   name,
   control,
   helperText,
+  type,
   ...rest
 }: FormTextFieldProps<T>) => {
   return (

@@ -3,7 +3,7 @@ import {
   StyledMapContainer,
 } from '@/pages/ExplorePage/Components/MapLayout/styled';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
-import { useCurrentPosition } from '@/pages/ExplorePage/Components/MapLayout/hooks/useGetCurrentPosition';
+import { useCurrentPosition } from '@/hooks/useGetCurrentPosition';
 import { useEffect } from 'react';
 import { Alert, CircularProgress, Snackbar } from '@mui/material';
 
