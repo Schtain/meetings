@@ -5,22 +5,30 @@ export interface Activity {
   id: string;
   title: string;
   description: string;
-  capacity?: number;
-  participants: number;
-  organizer: string;
-  location: string;
+  capacity: number | null;
+  location: { lat: number; lng: number };
   date: string;
   start_time: string;
-  end_time?: string;
-  duration?: string;
+  end_time: string | null;
   tag: ActivityTag;
+  organizer: { id: string; name: string };
+  participants: { id: string; avatar?: string }[];
+  created_at: string;
 }
-
 export const QURERY_KEYS = {
   ACTIVITIES: 'activities',
 } as const;
 
-export type CreateActivityDto = Omit<Activity, 'id' | 'organizer' | 'participants'>;
+export interface CreateActivityDto {
+  title: string;
+  description: string;
+  capacity: number | null;
+  location: string;
+  date: string;
+  start_time: string;
+  end_time: string | null;
+  tag: ActivityTag;
+}
 
 export const SUPABASE_TABLES = {
   ACTIVITIES: 'activities',
