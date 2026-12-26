@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Box, Button } from '@mui/material';
+import { Box, Button, Collapse } from '@mui/material';
 
 import { MapLayout } from './Components/MapLayout/MapLayout';
 import { FilterBar } from './Components/FilterBar/FilterBar';
@@ -12,6 +12,7 @@ export type Coordinates = {
 };
 
 export const ExplorePage = () => {
+  const [isFiltersOpen, setIsFiltersOpen] = useState(true);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [isSelectingLocation, setIsSelectingLocation] = useState(false);
 
@@ -44,16 +45,27 @@ export const ExplorePage = () => {
 
   return (
     <StyledLayoutContainer>
-      <Box
+      <Collapse
+        in={isFiltersOpen}
+        orientation="horizontal"
         sx={{
-          width: 280,
           flexShrink: 0,
           height: '100%',
-          overflowY: 'auto',
+          '& .MuiCollapse-wrapperInner': {
+            height: '100%',
+          },
         }}
       >
-        <FilterBar />
-      </Box>
+        <Box
+          sx={{
+            width: 280,
+            height: '100%',
+            overflowY: 'auto',
+          }}
+        >
+          <FilterBar />
+        </Box>
+      </Collapse>
 
       <Box
         sx={{
@@ -64,7 +76,11 @@ export const ExplorePage = () => {
           minHeight: 0,
         }}
       >
-        <Box sx={{ p: 2, flexShrink: 0 }}>
+        <Box sx={{ p: 2, flexShrink: 0, display: 'flex', gap: 1 }}>
+          <Button variant="outlined" onClick={() => setIsFiltersOpen((prev) => !prev)}>
+            {isFiltersOpen ? 'Hide filters' : 'Filters'}
+          </Button>
+
           <Button
             variant="contained"
             onClick={() => setIsCreateOpen(true)}
