@@ -6,30 +6,35 @@ import { ExplorePage } from '@/pages/ExplorePage/ExplorePage';
 import { LoginPage } from '@/pages/LoginPage/LoginPage';
 import { RegisterPage } from '@/pages/RegisterPage/RegisterPage';
 import { ProtectedRoute } from '@/providers/router-provider/ProtectedRoute';
-import { CreateAcitivityPage } from '@/pages/RegisterPage/CreateActivityPage/CreateActivityPage';
 
 export const router = createBrowserRouter([
   {
     path: ROUTES.HOME,
     element: <App />,
     children: [
-      { index: true, element: <Navigate to={ROUTES.EXPLORE} replace /> },
-      { element: <ExplorePage />, path: ROUTES.EXPLORE },
-
+      {
+        index: true,
+        element: <Navigate to={ROUTES.EXPLORE} replace />,
+      },
+      {
+        path: ROUTES.EXPLORE,
+        element: <ExplorePage />,
+      },
       {
         element: <ProtectedRoute />,
         children: [
-          { element: <PagePlaceholder />, path: ROUTES.MY_ACTIVITIES },
-          { element: <CreateAcitivityPage />, path: ROUTES.CREATE_ACTIVITY },
-          { element: <PagePlaceholder />, path: ROUTES.NOTIFICATIONS },
-          { element: <PagePlaceholder />, path: ROUTES.PROFILE },
+          { path: ROUTES.MY_ACTIVITIES, element: <PagePlaceholder /> },
+          { path: ROUTES.NOTIFICATIONS, element: <PagePlaceholder /> },
+          { path: ROUTES.PROFILE, element: <PagePlaceholder /> },
         ],
       },
-
-      { element: <PagePlaceholder />, path: '*' },
+      {
+        path: '*',
+        element: <PagePlaceholder />,
+      },
     ],
   },
-  { element: <LoginPage />, path: ROUTES.LOGIN },
-  { element: <RegisterPage />, path: ROUTES.REGISTER },
-  { element: <PagePlaceholder />, path: '*' },
+  { path: ROUTES.LOGIN, element: <LoginPage /> },
+  { path: ROUTES.REGISTER, element: <RegisterPage /> },
+  { path: '*', element: <PagePlaceholder /> },
 ]);
